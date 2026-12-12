@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ثبت سفارش جدید — فروشگاه دانشگاه</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="new-order">
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div><strong>فروشگاه دانشگاه</strong><small>سفارش و موجودی</small></div>
+      </div>
+      <nav aria-label="صفحه‌های نمونه اولیه">
+        <a href="index.html" data-nav="products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          محصولات و موجودی
+        </a>
+        <a href="new-order.html" data-nav="new-order">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M12 11v6M9 14h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          ثبت سفارش جدید
+        </a>
+        <a href="order-result.html" data-nav="order-result">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          نتیجه سفارش و لغو
+        </a>
+      </nav>
+      <p class="side-note">نمونه اولیه گروه D<br>درس آزمایشگاه مهندسی نرم‌افزار</p>
+    </aside>
+    <main>
+      <div class="proto-strip">نمونه اولیه رابط — داده‌ها نمایشی‌اند و منطق کسب‌وکار پیاده نشده است.</div>
+      <div class="page">
+        <header class="page-head">
+          <h1>ثبت سفارش جدید</h1>
+          <p>اقلام سفارش را انتخاب کنید؛ اگر موجودی یک قلم کم باشد، کل سفارش ثبت نمی‌شود.</p>
+        </header>
+
+        <form action="order-result.html" method="get">
+          <input type="hidden" name="state" value="success">
+          <div class="split">
+            <div class="stack">
+              <section class="panel" aria-labelledby="who-title">
+                <div class="panel-head"><h2 id="who-title">اطلاعات سفارش</h2><span>صفحه ۲ — فرم ثبت سفارش</span></div>
+                <div class="panel-body row-2" style="margin-top:0">
+                  <div class="field" style="margin:0">
+                    <label for="seller">فروشنده</label>
+                    <select id="seller"><option>متصدی شیفت صبح</option><option>متصدی شیفت عصر</option></select>
+                  </div>
+                  <div class="field" style="margin:0">
+                    <label for="customer">مشتری (اختیاری)</label>
+                    <input id="customer" type="text" placeholder="نام مشتری">
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" aria-labelledby="items-title">
+                <div class="panel-head"><h2 id="items-title">اقلام سفارش</h2><button type="button" class="btn secondary small" id="add-row">افزودن قلم</button></div>
+                <div class="table-scroll">
+                  <table class="data">
+                    <thead>
+                      <tr><th>محصول</th><th>قیمت واحد</th><th>موجودی</th><th>تعداد</th><th>مبلغ قلم</th><th><span class="sr-only">حذف</span></th></tr>
+                    </thead>
+                    <tbody id="items-body">
+                      <tr>
+                        <td><select class="pick" aria-label="محصول">
+                          <option data-price="۴۰٬۰۰۰" data-stock="۲۵" selected>دفتر ۱۰۰ برگ</option>
+                          <option data-price="۱۰٬۰۰۰" data-stock="۱۲۰">خودکار آبی</option>
+                          <option data-price="۴۵٬۰۰۰" data-stock="۱">کلاسور</option>
+                          <option data-price="۳۵۰٬۰۰۰" data-stock="۸">فلش ۳۲ گیگابایت</option>
+                        </select></td>
+                        <td class="num cell-price">۴۰٬۰۰۰</td><td class="num cell-stock">۲۵</td>
+                        <td><input type="number" min="1" value="3" aria-label="تعداد" style="width:5rem"></td>
+                        <td class="num">۱۲۰٬۰۰۰</td>
+                        <td><button type="button" class="icon-btn remove-row" aria-label="حذف قلم">×</button></td>
+                      </tr>
+                      <tr>
+                        <td><select class="pick" aria-label="محصول">
+                          <option data-price="۴۰٬۰۰۰" data-stock="۲۵">دفتر ۱۰۰ برگ</option>
+                          <option data-price="۱۰٬۰۰۰" data-stock="۱۲۰" selected>خودکار آبی</option>
+                          <option data-price="۴۵٬۰۰۰" data-stock="۱">کلاسور</option>
+                          <option data-price="۳۵۰٬۰۰۰" data-stock="۸">فلش ۳۲ گیگابایت</option>
+                        </select></td>
+                        <td class="num cell-price">۱۰٬۰۰۰</td><td class="num cell-stock">۱۲۰</td>
+                        <td><input type="number" min="1" value="10" aria-label="تعداد" style="width:5rem"></td>
+                        <td class="num">۱۰۰٬۰۰۰</td>
+                        <td><button type="button" class="icon-btn remove-row" aria-label="حذف قلم">×</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <aside aria-labelledby="slip-title">
+              <div class="slip">
+                <div class="slip-head">
+                  <div><h2 id="slip-title">پیش‌نمایش سفارش</h2><p class="meta">مبالغ نمایشی‌اند</p></div>
+                </div>
+                <ul class="slip-lines">
+                  <li><span>دفتر ۱۰۰ برگ<small>۳ × ۴۰٬۰۰۰</small></span><span class="num">۱۲۰٬۰۰۰</span></li>
+                  <li><span>خودکار آبی<small>۱۰ × ۱۰٬۰۰۰</small></span><span class="num">۱۰۰٬۰۰۰</span></li>
+                </ul>
+                <div class="slip-total"><span>مبلغ کل</span><strong>۲۲۰٬۰۰۰ تومان</strong></div>
+                <p class="slip-foot">قیمت هر قلم هنگام ثبت سفارش ذخیره می‌شود.</p>
+              </div>
+              <div class="actions" style="margin-top:0">
+                <button class="btn" type="submit">ثبت سفارش</button>
+                <a class="btn secondary" href="index.html">انصراف</a>
+              </div>
+              <a class="link-demo" href="order-result.html?state=insufficient">نمایش نتیجه وقتی موجودی یک قلم کافی نیست (نمایشی)</a>
+            </aside>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <template id="row-tpl">
+    <tr>
+      <td><select class="pick" aria-label="محصول">
+        <option data-price="—" data-stock="—" selected>انتخاب محصول…</option>
+        <option data-price="۴۰٬۰۰۰" data-stock="۲۵">دفتر ۱۰۰ برگ</option>
+        <option data-price="۱۰٬۰۰۰" data-stock="۱۲۰">خودکار آبی</option>
+        <option data-price="۴۵٬۰۰۰" data-stock="۱">کلاسور</option>
+        <option data-price="۳۵۰٬۰۰۰" data-stock="۸">فلش ۳۲ گیگابایت</option>
+      </select></td>
+      <td class="num cell-price">—</td><td class="num cell-stock">—</td>
+      <td><input type="number" min="1" value="1" aria-label="تعداد" style="width:5rem"></td>
+      <td class="num">—</td>
+      <td><button type="button" class="icon-btn remove-row" aria-label="حذف قلم">×</button></td>
+    </tr>
+  </template>
+  <script src="js/app.js"></script>
+</body>
+</html>
